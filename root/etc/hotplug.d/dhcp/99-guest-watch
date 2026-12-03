@@ -1,0 +1,11 @@
+#!/bin/sh
+# /etc/hotplug.d/dhcp/99-guest-watch
+
+case "$ACTION" in
+    add)
+        /usr/bin/guest_notify.sh "add" "$MACADDR" "$IPADDR" "$HOSTNAME"
+        ;;
+    update)
+        /usr/bin/guest_notify.sh "old" "$MACADDR" "$IPADDR" "$HOSTNAME"
+        ;;
+esac

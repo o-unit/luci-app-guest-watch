@@ -1,0 +1,14 @@
+{
+	"admin/services/guest_watch": {
+		"title": "Guest Watch",
+		"order": 90,
+		"action": {
+			"type": "view",
+			"path": "guest_watch/config"
+		},
+		"depends": {
+			"acl": [ "luci-app-guest-watch" ],
+			"uci": { "guest_watch": true }
+		}
+	}
+}

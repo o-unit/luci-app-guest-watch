@@ -1,0 +1,15 @@
+{
+	"luci-app-guest-watch": {
+		"description": "Grant UCI access for luci-app-guest-watch",
+		"read": {
+			"uci": [ "guest_watch" ],
+			"file": {
+				"/tmp/dhcp.leases": [ "read" ],
+				"/tmp/guest_state/*": [ "read" ]
+			}
+		},
+		"write": {
+			"uci": [ "guest_watch" ]
+		}
+	}
+}

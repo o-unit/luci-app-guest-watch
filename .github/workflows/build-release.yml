@@ -29,14 +29,9 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
-
-      - name: Configure Git for SHA-256
-        run: |
-          git config --global http.version HTTP/2
-          git config --global protocol.version 2
 
       - name: Install build dependencies
         run: |

@@ -60,6 +60,12 @@ jobs:
           mkdir -p openwrt-sdk/package/luci-app-guest-watch
           rsync -a --exclude=openwrt-sdk . openwrt-sdk/package/luci-app-guest-watch/
 
+      - name: Install feeds
+        run: |
+          cd openwrt-sdk
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
       - name: Build package
         run: |
           cd openwrt-sdk

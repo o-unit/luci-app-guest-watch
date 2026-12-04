@@ -63,8 +63,8 @@ jobs:
       - name: Install feeds
         run: |
           cd openwrt-sdk
-          ./scripts/feeds update -a
-          ./scripts/feeds install -a
+          ./scripts/feeds update luci
+          ./scripts/feeds install -p luci
 
       - name: Build package
         run: |
@@ -77,8 +77,9 @@ jobs:
         run: |
           cd openwrt-sdk
           mkdir -p "${{ github.workspace }}/dist"
-          # Find all package files regardless of directory structure
-          find bin -name "*.${{ matrix.format }}" -exec cp {} "${{ github.workspace }}/dist/" \;
+          # Collect only our packages and their translations
+          find bin -name "luci-app-guest-watch*" -name "*.${{ matrix.format }}" -exec cp {} "${{ github.workspace }}/dist/" \;
+          find bin -name "luci-i18n-guest-watch*" -name "*.${{ matrix.format }}" -exec cp {} "${{ github.workspace }}/dist/" \;
           echo "packages=$(ls "${{ github.workspace }}/dist"/*.${{ matrix.format }} 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
           echo "Files found:"
           ls -la "${{ github.workspace }}/dist"/*.${{ matrix.format }}

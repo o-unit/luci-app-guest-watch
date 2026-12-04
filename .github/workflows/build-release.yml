@@ -76,16 +76,12 @@ jobs:
         id: collect
         run: |
           cd openwrt-sdk
-          PKG_DIR="$(find bin/packages -type d -name 'packages' | head -n 1)"
-          if [ -z "$PKG_DIR" ]; then
-            echo "No packages directory found"
-            exit 1
-          fi
           mkdir -p "${{ github.workspace }}/dist"
-          cp -a "$PKG_DIR"/. "${{ github.workspace }}/dist/"
-          echo "packages=$(ls dist/*.${{ matrix.format }} 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
+          # Find all package files regardless of directory structure
+          find bin -name "*.${{ matrix.format }}" -exec cp {} "${{ github.workspace }}/dist/" \;
+          echo "packages=$(ls "${{ github.workspace }}/dist"/*.${{ matrix.format }} 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
           echo "Files found:"
-          ls -la dist/*.${{ matrix.format }}
+          ls -la "${{ github.workspace }}/dist"/*.${{ matrix.format }}
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4

@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-guest-watch
-PKG_VERSION:=1.0.0
+PKG_VERSION:=$(shell git describe --tags --dirty 2>/dev/null | sed 's/^v//')
 PKG_RELEASE:=1
 
 PKG_LICENSE:=MIT

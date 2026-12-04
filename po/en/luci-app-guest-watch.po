@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-guest-watch\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Guest Watch - 来客端末 入退室通知"
+msgstr "Guest Watch - Device Presence Notification"
+
+msgid "Wi-Fi端末の接続・切断を検知し、登録された連絡先へメールで入退室を通知します。メール送信には /etc/msmtprc の事前設定が必要です。"
+msgstr "Detects Wi-Fi device connections and disconnections, and sends email notifications to registered contacts upon arrival and departure. Pre-configuration of /etc/msmtprc is required for email delivery."
+
+msgid "基本設定"
+msgstr "General Settings"
+
+msgid "基本・判定設定"
+msgstr "Basic & Detection Settings"
+
+msgid "メール文面テンプレート"
+msgstr "Email Templates"
+
+msgid "システムを有効にする"
+msgstr "Enable System"
+
+msgid "オフにするとすべての検知・通知処理を一時停止します。"
+msgstr "Disables all detection and notification processing when turned off."
+
+msgid "管理者メールアドレス (admin_email)"
+msgstr "Administrator Email (admin_email)"
+
+msgid "保護者宛てメールのBcc控え、および未登録端末検知時の通知先になります。"
+msgstr "Bcc copy for parent emails, and notification recipient for unknown devices."
+
+msgid "未登録端末の接続を通知する"
+msgstr "Notify on Unknown Device Connection"
+
+msgid "DHCPプール（.100〜.199）にリスト未登録の端末が接続した際、管理者へ通知します。"
+msgstr "Notifies the administrator when an unregistered device connects within the DHCP pool (.100-.199)."
+
+msgid "LANインターフェース名"
+msgstr "LAN Interface Name"
+
+msgid "入室確定の連続確認回数"
+msgstr "Arrival Confirmation Threshold"
+
+msgid "接続検知後、この回数連続で生存確認が取れたら入室と判定します（1回＝約1分）。"
+msgstr "Confirms arrival after this many consecutive alive checks (1 check ≈ 1 minute)."
+
+msgid "退室確定の連続無応答回数"
+msgstr "Departure Failure Threshold"
+
+msgid "この回数連続でarpingに応答がない場合、退室と判定します（1回＝約1分）。"
+msgstr "Confirms departure after this many consecutive arping failures (1 check ≈ 1 minute)."
+
+msgid "再入室クールタイム（秒）"
+msgstr "Re-entry Cooldown (seconds)"
+
+msgid "退室通知後、この秒数が経過するまで再入室判定をスキップします（900秒＝15分）。"
+msgstr "Skips re-entry detection for this many seconds after departure notification (900s = 15min)."
+
+msgid "未登録端末の再通知抑止時間（秒）"
+msgstr "Unknown Device Re-notification Cooldown (seconds)"
+
+msgid "同一の未登録MACアドレスに対する再通知を抑止する秒数（3600秒＝60分）。"
+msgstr "Cooldown period before re-notifying about the same unknown MAC address (3600s = 60min)."
+
+msgid "arping 最大送信回数"
+msgstr "arping Max Probe Count"
+
+msgid "arping 最大待機秒数"
+msgstr "arping Max Wait Time (seconds)"
+
+msgid "入室メール件名"
+msgstr "Arrival Email Subject"
+
+msgid "使用可能な変数: {NAME}, {TIME}"
+msgstr "Available variables: {NAME}, {TIME}"
+
+msgid "入室メール本文"
+msgstr "Arrival Email Body"
+
+msgid "改行は \\n と記述してください。使用可能な変数: {NAME}, {TIME}"
+msgstr "Use \\n for line breaks. Available variables: {NAME}, {TIME}"
+
+msgid "退室メール件名"
+msgstr "Departure Email Subject"
+
+msgid "退室メール本文"
+msgstr "Departure Email Body"
+
+msgid "退室通知メールの件名・本文テンプレート（変数：{NAME}, {TIME}）"
+msgstr "Departure notification email subject/body template (variables: {NAME}, {TIME})"
+
+msgid "未登録端末メール件名"
+msgstr "Unknown Device Email Subject"
+
+msgid "未登録端末メール本文"
+msgstr "Unknown Device Email Body"
+
+msgid "未登録端末通知メールの件名・本文テンプレート（変数：{IP}, {MAC}, {HOST}, {TIME}）"
+msgstr "Unknown device notification email subject/body template (variables: {IP}, {MAC}, {HOST}, {TIME})"
+
+msgid "監視対象端末リスト"
+msgstr "Monitored Device List"
+
+msgid "通知対象とする端末のMACアドレス・呼び名・通知先メールアドレスを登録します。"
+msgstr "Register MAC addresses, nicknames, and notification email addresses for devices to monitor."
+
+msgid "有効"
+msgstr "Enabled"
+
+msgid "MACアドレス"
+msgstr "MAC Address"
+
+msgid "呼び名"
+msgstr "Nickname"
+
+msgid "通知先メールアドレス"
+msgstr "Notification Email"
+
+msgid "入室通知メールの件名・本文テンプレート（変数：{NAME}, {TIME}）"
+msgstr "Arrival notification email subject/body template (variables: {NAME}, {TIME})"
+
+msgid "退室通知メールの件名・本文テンプレート（変数：{NAME}, {TIME}）"
+msgstr "Departure notification email subject/body template (variables: {NAME}, {TIME})"
+
+msgid "未登録端末通知メールの件名・本文テンプレート（変数：{IP}, {MAC}, {HOST}, {TIME}）"
+msgstr "Unknown device notification email subject/body template (variables: {IP}, {MAC}, {HOST}, {TIME})"

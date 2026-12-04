@@ -21,6 +21,19 @@ esac
 
 [ -z "$MAC" ] || [ -z "$IP" ] && exit 0
 
+# システム言語の検知
+SYS_LANG=$(uci get system.@system[0].language 2>/dev/null || echo "")
+case "$SYS_LANG" in
+    ja)
+        SUBJECT_UNKNOWN_JA="【Wi-Fi検知】未登録の端末が接続しました"
+        BODY_UNKNOWN_JA="リスト未登録の端末が自宅Wi-Fiに接続しました。\nIPアドレス: {IP}\nMACアドレス: {MAC}\nホスト名: {HOST}\n時刻: {TIME}"
+        ;;
+    *)
+        SUBJECT_UNKNOWN_JA=""
+        BODY_UNKNOWN_JA=""
+        ;;
+esac
+
 # UCI設定の読み込み
 config_load guest_watch
 
@@ -31,8 +44,10 @@ config_get ADMIN_EMAIL global admin_email ""
 config_get UNKNOWN_NOTIFY global unknown_notify "1"
 config_get COOLDOWN_SEC global cooldown_sec "900"
 config_get UNKNOWN_COOLDOWN_SEC global unknown_cooldown_sec "3600"
-config_get SUBJECT_UNKNOWN global subject_unknown "【Wi-Fi検知】未登録の端末が接続しました"
-config_get BODY_UNKNOWN global body_unknown "リスト未登録の端末が自宅Wi-Fiに接続しました。\nIPアドレス: {IP}\nMACアドレス: {MAC}\nホスト名: {HOST}\n時刻: {TIME}"
+config_get SUBJECT_UNKNOWN global subject_unknown ""
+[ -z "$SUBJECT_UNKNOWN" ] && SUBJECT_UNKNOWN="$SUBJECT_UNKNOWN_JA"
+config_get BODY_UNKNOWN global body_unknown ""
+[ -z "$BODY_UNKNOWN" ] && BODY_UNKNOWN="$BODY_UNKNOWN_JA"
 
 # 登録済みゲストの検索コールバック
 FOUND_GUEST=0

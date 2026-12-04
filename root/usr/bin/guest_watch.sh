@@ -16,6 +16,23 @@ NO_NOTIFY=0
 
 [ -d "$STATE_DIR" ] || exit 0
 
+# システム言語の検知
+SYS_LANG=$(uci get system.@system[0].language 2>/dev/null || echo "")
+case "$SYS_LANG" in
+    ja)
+        SUBJECT_ENTER_JA="【入室通知】{NAME}が遊びに来ました"
+        BODY_ENTER_JA="{NAME}のスマートフォンが自宅Wi-Fiに接続しました。\n時刻: {TIME}"
+        SUBJECT_EXIT_JA="【退室通知】{NAME}が帰りました"
+        BODY_EXIT_JA="{NAME}のスマートフォンが自宅Wi-Fiから切断されました。\n時刻: {TIME}"
+        ;;
+    *)
+        SUBJECT_ENTER_JA=""
+        BODY_ENTER_JA=""
+        SUBJECT_EXIT_JA=""
+        BODY_EXIT_JA=""
+        ;;
+esac
+
 # UCI設定の読み込み
 config_load guest_watch
 
@@ -30,10 +47,14 @@ config_get COOLDOWN_SEC global cooldown_sec "900"
 config_get ARPING_COUNT global arping_count "11"
 config_get ARPING_WAIT global arping_wait "10"
 
-config_get SUBJECT_ENTER global subject_enter "【入室通知】{NAME}が遊びに来ました"
-config_get BODY_ENTER global body_enter "{NAME}のスマートフォンが自宅Wi-Fiに接続しました。\n時刻: {TIME}"
-config_get SUBJECT_EXIT global subject_exit "【退室通知】{NAME}が帰りました"
-config_get BODY_EXIT global body_exit "{NAME}のスマートフォンが自宅Wi-Fiから切断されました。\n時刻: {TIME}"
+config_get SUBJECT_ENTER global subject_enter ""
+[ -z "$SUBJECT_ENTER" ] && SUBJECT_ENTER="$SUBJECT_ENTER_JA"
+config_get BODY_ENTER global body_enter ""
+[ -z "$BODY_ENTER" ] && BODY_ENTER="$BODY_ENTER_JA"
+config_get SUBJECT_EXIT global subject_exit ""
+[ -z "$SUBJECT_EXIT" ] && SUBJECT_EXIT="$SUBJECT_EXIT_JA"
+config_get BODY_EXIT global body_exit ""
+[ -z "$BODY_EXIT" ] && BODY_EXIT="$BODY_EXIT_JA"
 
 # 簡易排他ロック（最大5秒待機）
 LOCK_RETRY=0

@@ -40,7 +40,7 @@ jobs:
         env:
           SDK_BASE_URL: "https://downloads.openwrt.org/releases/${{ matrix.sdk-version }}/targets/${{ matrix.target }}/${{ matrix.subtarget }}"
         run: |
-          sdk_file="$(curl -fsSL "$SDK_BASE_URL/" | grep -o "openwrt-sdk-${{ matrix.sdk-version }}-${{ matrix.target }}-${{ matrix.subtarget }}[^\"']*Linux-x86-64.tar.zst" | head -n 1)"
+          sdk_file="$(curl -fsSL "$SDK_BASE_URL/" | grep -oE 'openwrt-sdk-[^"]+\.tar\.zst' | head -n 1)"
           if [ -z "$sdk_file" ]; then
             echo "Unable to find SDK in $SDK_BASE_URL/"
             exit 1

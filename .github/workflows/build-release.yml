@@ -38,6 +38,19 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -qq --no-install-recommends wget zstd rsync build-essential
 
+      - name: Fetch po2lmo code
+        uses: actions/checkout@v6
+        with:
+          repository: 'openwrt-dev/po2lmo'
+          ref: 'db656750ab032f3056d329c5e727a10af9ba15dd'
+          path: po2lmo
+      - name: 'Make po2lmo binary'
+        run: |
+          cd po2lmo && make
+      - name: Add po2lmo to PATH
+        run: |
+          echo "$(pwd)/po2lmo/src" >> $GITHUB_PATH
+
       - name: Download OpenWrt SDK
         env:
           SDK_BASE_URL: "https://downloads.openwrt.org/releases/${{ matrix.sdk-version }}/targets/${{ matrix.target }}/${{ matrix.subtarget }}"

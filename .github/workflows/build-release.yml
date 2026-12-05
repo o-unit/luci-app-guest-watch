@@ -46,7 +46,14 @@ jobs:
           path: po2lmo
       - name: 'Make po2lmo binary'
         run: |
-          cd po2lmo && make
+          cd po2lmo
+          sed -i 's/void FindRulePrecedences();/void FindRulePrecedences(struct lemon *lemp);/' src/contrib/lemon.c
+          sed -i 's/void FindFirstSets();/void FindFirstSets(struct lemon *lemp);/' src/contrib/lemon.c
+          sed -i 's/void FindStates();/void FindStates(struct lemon *lemp);/' src/contrib/lemon.c
+          sed -i 's/void FindLinks();/void FindLinks(struct lemon *lemp);/' src/contrib/lemon.c
+          sed -i 's/void FindFollowSets();/void FindFollowSets(struct lemon *lemp);/' src/contrib/lemon.c
+          sed -i 's/void FindActions();/void FindActions(struct lemon *lemp);/' src/contrib/lemon.c
+          make
       - name: Add po2lmo to PATH
         run: |
           echo "$(pwd)/po2lmo/src" >> $GITHUB_PATH
